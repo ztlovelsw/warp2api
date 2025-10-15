@@ -494,3 +494,112 @@
 2025-10-16 02:21:48,783 - warp_api - INFO - _create_anonymous_user:311 - 直连
 2025-10-16 02:21:50,180 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
 2025-10-16 02:21:50,688 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:52,513 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:21:52,513 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 1/5, proxy 7/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:21:52,514 - warp_api - INFO - _agen:637 - 第 1 轮所有代理失败，准备下一轮...
+2025-10-16 02:21:52,515 - warp_api - INFO - _agen:512 - 开始第 2/5 轮总体重试...
+2025-10-16 02:21:55,866 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 2)。尝试强制获取新账号token...
+2025-10-16 02:21:55,867 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:21:58,621 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:21:58,622 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:21:58,623 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:21:58,624 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:22:00,167 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:22:00,674 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:22:02,317 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:22:02,836 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:22:04,884 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:22:04,885 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 2/5, proxy 1/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:22:05,899 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 2)。尝试强制获取新账号token...
+2025-10-16 02:22:05,900 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:22:09,535 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:22:09,536 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:22:09,537 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:22:09,537 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:22:11,270 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:22:11,781 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:22:13,790 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:22:14,309 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:22:16,294 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:22:16,294 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 2/5, proxy 2/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:22:17,361 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 2)。尝试强制获取新账号token...
+2025-10-16 02:22:17,362 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:22:19,775 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:22:19,776 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:22:19,777 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:22:19,777 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:22:21,741 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:22:22,235 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:22:25,765 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:22:26,281 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:22:29,091 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:22:29,091 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 2/5, proxy 3/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:22:34,292 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 2)。尝试强制获取新账号token...
+2025-10-16 02:22:34,293 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:22:37,468 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:22:37,469 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:22:37,470 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:22:37,470 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:22:39,182 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:22:39,696 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:22:41,249 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:22:49,544 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 1)。尝试强制获取新账号token...
+2025-10-16 02:22:49,545 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:22:52,636 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:22:52,637 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:22:52,638 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:22:52,639 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:22:54,378 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:22:54,871 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:22:56,479 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:22:56,973 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:23:00,158 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:23:00,158 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 1/5, proxy 1/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:23:01,306 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 1)。尝试强制获取新账号token...
+2025-10-16 02:23:01,306 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:23:04,064 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:23:04,065 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:23:04,066 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:23:04,066 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:23:05,371 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:23:05,871 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:23:07,641 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:23:08,156 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:23:09,904 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:23:09,905 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 1/5, proxy 2/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:23:11,171 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 1)。尝试强制获取新账号token...
+2025-10-16 02:23:11,171 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:23:14,788 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:23:14,789 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:23:14,790 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:23:14,791 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:23:16,662 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:23:17,161 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:23:18,911 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:23:19,402 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:23:20,968 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:23:20,969 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 1/5, proxy 3/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:23:22,057 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 1)。尝试强制获取新账号token...
+2025-10-16 02:23:22,058 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:23:24,806 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:23:24,807 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:23:24,808 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:23:24,808 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:23:26,392 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:23:26,903 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:23:28,557 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:23:29,072 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:23:30,578 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:23:30,579 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 1/5, proxy 4/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:23:31,730 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 1)。尝试强制获取新账号token...
+2025-10-16 02:23:31,730 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:23:34,606 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:23:34,607 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:23:34,608 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:23:34,609 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:23:36,303 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:23:36,800 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:23:38,474 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:23:38,984 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:23:40,627 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:23:40,627 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 1/5, proxy 5/7): {"error":"No remaining quota: No AI requests remaining"}

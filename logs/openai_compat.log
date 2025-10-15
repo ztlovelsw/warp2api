@@ -26,3 +26,5 @@
 2025-10-16 02:15:17,733 - protobuf2openai - INFO - _on_shutdown:57 - [OpenAI Compat] Global HTTP client closed
 2025-10-16 02:18:27,046 - protobuf2openai - INFO - stream_openai_sse:32 - [OpenAI Compat] 转换后的 SSE(emit): {"id": "0f3937bc-6ed6-4108-a19a-84349c4a46c0", "object": "chat.completion.chunk", "created": 1760552307, "model": "claude-4-5-sonnet", "choices": [{"index": 0, "delta": {"role": "assistant"}}]}
 2025-10-16 02:20:35,059 - protobuf2openai - INFO - stream_openai_sse:32 - [OpenAI Compat] 转换后的 SSE(emit): {"id": "72d722ce-4ad0-43e8-9135-91712a37a481", "object": "chat.completion.chunk", "created": 1760552435, "model": "o3", "choices": [{"index": 0, "delta": {"role": "assistant"}}]}
+2025-10-16 02:22:41,287 - protobuf2openai - WARNING - stream_openai_sse:487 - [OpenAI Compat] 连接错误 (attempt 1/3): 
+2025-10-16 02:22:42,281 - protobuf2openai - INFO - stream_openai_sse:32 - [OpenAI Compat] 转换后的 SSE(emit): {"id": "72d722ce-4ad0-43e8-9135-91712a37a481", "object": "chat.completion.chunk", "created": 1760552435, "model": "o3", "choices": [{"index": 0, "delta": {"role": "assistant"}}]}
