@@ -4,14 +4,56 @@
 统一配置管理
 """
 
-# ==================== Outlook API 配置 ====================
-# 替换为你的Outlook邮箱API购买的基础URL
-OUTLOOK_BASE_URL = ""
-OUTLOOK_API_CONFIG = {
-    "app_id": "",
-    "app_key": "",
-    "commodity_id": 4
-}
+# ==================== 临时邮箱 API 配置 ====================
+# 使用临时邮箱 API 获取验证链接
+TEMP_EMAIL_API_URL = "https://mail.chatgpt.org.uk/api/get-emails"
+TEMP_EMAIL_DOMAINS = [
+    "14club.org.uk", "29thnewport.org.uk", "2ndwhartonscoutgroup.org.uk",
+    "3littlemiracles.com", "aard.org.uk", "abrahampath.org.uk",
+    "aiccministry.com", "allumhall.co.uk", "almiswelfare.org",
+    "amyfalconer.co.uk", "avarthanas.org", "aylshamrotary.club",
+    "bbfcharity.org", "birdsedgevillagehall.co.uk", "bodyofchristministries.co.uk",
+    "bp-hall.co.uk", "brendansbridge.org.uk", "brentwoodmdc.org",
+    "cade.org.uk", "caye.org.uk", "cccnoahsark.com",
+    "cccvojc.org", "cementingfutures.org", "cephastrust.org",
+    "chatgptuk.pp.ua", "christchurchandstgeorges.org", "christchurchsouthend.org.uk",
+    "cketrust.org", "club106.org.uk", "cockertonmethodist.org.uk",
+    "cok.org.uk", "counsellingit.org", "cumnorthampton.org",
+    "cwetg.co.uk", "dormerhouseschool.co.uk", "dpmcharity.org",
+    "e-quiparts.org.uk", "eapn-england.org", "educationossett.co.uk",
+    "egremonttrust.org.uk", "email.gravityengine.cc", "engagefordevelopment.org",
+    "f4jobseekers.org.uk", "flushingvillageclub.org.uk", "fordslane.org.uk",
+    "freemails.pp.ua", "friendsofkms.org.uk", "gadshillplace.com",
+    "goleudy.org.uk", "gospelassembly.org.uk", "gospelgeneration.org.uk",
+    "gracesanctuary-rccg.co.uk", "gravityengine.cc", "greyhoundwalks.org.uk",
+    "gyan-netra.com", "haslemerecfr.org.uk", "hfh4elderly.org",
+    "hhe.org.uk", "hottchurch.org.uk", "huddsdeafcentre.org",
+    "hvcrc.org", "ingrambreamishvalley.co.uk", "iqraacademy.org.uk",
+    "iraniandsa.org", "kempsonplayers.org", "lbatrust.co.uk",
+    "leicscoopband.co.uk", "lflct.org.uk", "living-water.org.uk",
+    "lovecambodia.co.uk", "lutonsymphony.com", "macclesfieldmvc.org.uk",
+    "mail.gravityengine.cc", "milnerinstitute.org", "mtdalmshouse.fitness",
+    "musicatleamingtonhastings.co.uk", "neuaddowen.org.uk", "newdoorsproject.org",
+    "newhoperelief.org", "newlifedorking.org.uk", "newlifefellowshipuk.com",
+    "ngbotima.com", "nnrbc.org", "northboveymeadow.business",
+    "ocgm.org.uk", "ofcinternational.org", "oughtibridgechapel.org.uk",
+    "paulnormantrust.org", "pierre-angulaire.org", "pjm-trust.org",
+    "pontfest.org.uk", "portsmouthchorus.org", "powysbarnowls.com",
+    "ppedu.pp.ua", "rainbownews.org", "rawdhah.academy",
+    "rccg-clf.org", "rccgvhr.org", "resthavencare.org.uk",
+    "rhalmshouse.church", "rhydwilym.com", "riyo.org.uk",
+    "rmtcweb.co.uk", "sanity-uk.org", "sawley-scouts.org.uk",
+    "sbmen.org", "scrivenertrust.org", "sidneymichaelpoland.travel",
+    "skmet.co.uk", "solwmi.org", "steptogetherdance.org.uk",
+    "stmarysplaygroupbanbury.org", "stmichaelsflixton.co.uk", "svmc.org.uk",
+    "tasmforvictory.com", "tatendatrust.org.uk", "thestuartfeakinstrust.com",
+    "thewonderbus.org", "thurleighchurchestate.church", "tlcappealeastkent.co.uk",
+    "tradamis.org", "trees-surrey.org.uk", "vision15.co.uk",
+    "vpachurch.org", "westraintonjubileehall.org.uk", "weymouthdramaclub.co.uk",
+    "wofmission.org", "wohbc.org.uk", "wordlifecentre.org",
+    "wsmptfa.org.uk", "wyldegreenurc.org.uk", "xxmailedu.dpdns.org",
+    "yetga.co.uk", "zawauk.org", "zumuntahassociationuk.org"
+]
 
 # ==================== 代理配置 ====================
 # HTTP代理，用于常规请求

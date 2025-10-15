@@ -1,0 +1,28 @@
+2025-10-16 01:00:45,873 - protobuf2openai - INFO - _on_startup:20 - [OpenAI Compat] Server starting. BRIDGE_BASE_URL=http://127.0.0.1:8000
+2025-10-16 01:00:45,874 - protobuf2openai - INFO - _on_startup:21 - [OpenAI Compat] Endpoints: GET /healthz, GET /v1/models, POST /v1/chat/completions
+2025-10-16 01:00:53,984 - protobuf2openai - INFO - _on_startup:33 - [OpenAI Compat] Bridge server is ready at http://127.0.0.1:8000/healthz
+2025-10-16 01:27:10,997 - protobuf2openai - INFO - _on_startup:20 - [OpenAI Compat] Server starting. BRIDGE_BASE_URL=http://127.0.0.1:8000
+2025-10-16 01:27:10,998 - protobuf2openai - INFO - _on_startup:21 - [OpenAI Compat] Endpoints: GET /healthz, GET /v1/models, POST /v1/chat/completions
+2025-10-16 01:27:18,853 - protobuf2openai - INFO - _on_startup:33 - [OpenAI Compat] Bridge server is ready at http://127.0.0.1:8000/healthz
+2025-10-16 01:27:30,666 - protobuf2openai - INFO - _on_startup:20 - [OpenAI Compat] Server starting. BRIDGE_BASE_URL=http://127.0.0.1:8000
+2025-10-16 01:27:30,668 - protobuf2openai - INFO - _on_startup:21 - [OpenAI Compat] Endpoints: GET /healthz, GET /v1/models, POST /v1/chat/completions
+2025-10-16 01:27:37,006 - protobuf2openai - INFO - _on_startup:33 - [OpenAI Compat] Bridge server is ready at http://127.0.0.1:8000/healthz
+2025-10-16 01:27:43,101 - protobuf2openai - INFO - _on_shutdown:57 - [OpenAI Compat] Global HTTP client closed
+2025-10-16 01:30:12,813 - protobuf2openai - INFO - _on_startup:20 - [OpenAI Compat] Server starting. BRIDGE_BASE_URL=http://127.0.0.1:8000
+2025-10-16 01:30:12,814 - protobuf2openai - INFO - _on_startup:21 - [OpenAI Compat] Endpoints: GET /healthz, GET /v1/models, POST /v1/chat/completions
+2025-10-16 01:30:17,840 - protobuf2openai - INFO - _on_startup:33 - [OpenAI Compat] Bridge server is ready at http://127.0.0.1:8000/healthz
+2025-10-16 01:30:22,706 - protobuf2openai - INFO - _on_shutdown:57 - [OpenAI Compat] Global HTTP client closed
+2025-10-16 02:02:21,710 - protobuf2openai - INFO - _on_startup:20 - [OpenAI Compat] Server starting. BRIDGE_BASE_URL=http://127.0.0.1:8000
+2025-10-16 02:02:21,711 - protobuf2openai - INFO - _on_startup:21 - [OpenAI Compat] Endpoints: GET /healthz, GET /v1/models, POST /v1/chat/completions
+2025-10-16 02:02:23,918 - protobuf2openai - INFO - _on_startup:33 - [OpenAI Compat] Bridge server is ready at http://127.0.0.1:8000/healthz
+2025-10-16 02:02:25,931 - protobuf2openai - INFO - _on_shutdown:57 - [OpenAI Compat] Global HTTP client closed
+2025-10-16 02:11:01,872 - protobuf2openai - INFO - _on_startup:20 - [OpenAI Compat] Server starting. BRIDGE_BASE_URL=http://127.0.0.1:8000
+2025-10-16 02:11:01,873 - protobuf2openai - INFO - _on_startup:21 - [OpenAI Compat] Endpoints: GET /healthz, GET /v1/models, POST /v1/chat/completions
+2025-10-16 02:11:08,234 - protobuf2openai - INFO - _on_startup:33 - [OpenAI Compat] Bridge server is ready at http://127.0.0.1:8000/healthz
+2025-10-16 02:11:14,340 - protobuf2openai - INFO - _on_shutdown:57 - [OpenAI Compat] Global HTTP client closed
+2025-10-16 02:15:05,564 - protobuf2openai - INFO - _on_startup:20 - [OpenAI Compat] Server starting. BRIDGE_BASE_URL=http://127.0.0.1:8000
+2025-10-16 02:15:05,565 - protobuf2openai - INFO - _on_startup:21 - [OpenAI Compat] Endpoints: GET /healthz, GET /v1/models, POST /v1/chat/completions
+2025-10-16 02:15:11,652 - protobuf2openai - INFO - _on_startup:33 - [OpenAI Compat] Bridge server is ready at http://127.0.0.1:8000/healthz
+2025-10-16 02:15:17,733 - protobuf2openai - INFO - _on_shutdown:57 - [OpenAI Compat] Global HTTP client closed
+2025-10-16 02:18:27,046 - protobuf2openai - INFO - stream_openai_sse:32 - [OpenAI Compat] 转换后的 SSE(emit): {"id": "0f3937bc-6ed6-4108-a19a-84349c4a46c0", "object": "chat.completion.chunk", "created": 1760552307, "model": "claude-4-5-sonnet", "choices": [{"index": 0, "delta": {"role": "assistant"}}]}
+2025-10-16 02:20:35,059 - protobuf2openai - INFO - stream_openai_sse:32 - [OpenAI Compat] 转换后的 SSE(emit): {"id": "72d722ce-4ad0-43e8-9135-91712a37a481", "object": "chat.completion.chunk", "created": 1760552435, "model": "o3", "choices": [{"index": 0, "delta": {"role": "assistant"}}]}

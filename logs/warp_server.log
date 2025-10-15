@@ -1,0 +1,496 @@
+2025-10-16 01:00:44,420 - warp_api - INFO - set_log_file:119 - Logging redirected to: D:\project_github\Warp2Api_Plus\logs\warp_server.log
+2025-10-16 01:00:44,421 - warp_api - WARNING - create_app:252 - 静态文件目录不存在，GUI界面将不可用
+2025-10-16 01:00:44,500 - warp_api - INFO - startup_tasks:503 - ============================================================
+2025-10-16 01:00:44,501 - warp_api - INFO - startup_tasks:504 - Warp Protobuf编解码服务器启动
+2025-10-16 01:00:44,502 - warp_api - INFO - startup_tasks:505 - ============================================================
+2025-10-16 01:00:44,503 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: request.proto
+2025-10-16 01:00:44,503 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: response.proto
+2025-10-16 01:00:44,504 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: task.proto
+2025-10-16 01:00:44,505 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: attachment.proto
+2025-10-16 01:00:44,506 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: file_content.proto
+2025-10-16 01:00:44,506 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: input_context.proto
+2025-10-16 01:00:44,507 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: citations.proto
+2025-10-16 01:00:44,508 - warp_api - INFO - _find_proto_files:60 - Selected 7 proto files for compilation
+2025-10-16 01:00:44,602 - warp_api - INFO - log:73 - proto loaded: 200 message type(s)
+2025-10-16 01:00:44,603 - warp_api - INFO - startup_tasks:512 - ✅ Protobuf运行时初始化成功
+2025-10-16 01:00:44,606 - warp_api - WARNING - startup_tasks:525 - ⚠️ 未找到JWT token，尝试获取访问token用于额度初始化…
+2025-10-16 01:00:44,607 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 01:00:47,387 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 01:00:47,388 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 01:00:47,388 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 01:00:47,389 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 01:00:49,053 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 01:00:49,557 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 01:00:51,079 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 01:00:51,588 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 01:00:53,169 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 01:00:53,169 - warp_api - WARNING - startup_tasks:537 - ⚠️ 访问token申请失败
+2025-10-16 01:00:53,170 - warp_api - INFO - startup_tasks:548 - ----------------------------------------
+2025-10-16 01:00:53,170 - warp_api - INFO - startup_tasks:549 - 可用的API端点:
+2025-10-16 01:00:53,171 - warp_api - INFO - startup_tasks:550 -   GET  /                   - 服务信息
+2025-10-16 01:00:53,172 - warp_api - INFO - startup_tasks:551 -   GET  /healthz            - 健康检查
+2025-10-16 01:00:53,172 - warp_api - INFO - startup_tasks:552 -   GET  /gui                - Web GUI界面
+2025-10-16 01:00:53,173 - warp_api - INFO - startup_tasks:553 -   POST /api/encode         - JSON -> Protobuf编码
+2025-10-16 01:00:53,174 - warp_api - INFO - startup_tasks:554 -   POST /api/decode         - Protobuf -> JSON解码
+2025-10-16 01:00:53,174 - warp_api - INFO - startup_tasks:555 -   POST /api/stream-decode  - 流式protobuf解码
+2025-10-16 01:00:53,175 - warp_api - INFO - startup_tasks:556 -   POST /api/warp/send      - JSON -> Protobuf -> Warp API转发
+2025-10-16 01:00:53,176 - warp_api - INFO - startup_tasks:557 -   POST /api/warp/send_stream - JSON -> Protobuf -> Warp API转发(返回解析事件)
+2025-10-16 01:00:53,176 - warp_api - INFO - startup_tasks:560 -   POST /api/warp/send_stream_sse - JSON -> Protobuf -> Warp API转发(实时SSE，事件已解析)
+2025-10-16 01:00:53,177 - warp_api - INFO - startup_tasks:563 -   POST /api/warp/graphql/* - GraphQL请求转发到Warp API（带鉴权）
+2025-10-16 01:00:53,178 - warp_api - INFO - startup_tasks:564 -   GET  /api/schemas        - Protobuf schema信息
+2025-10-16 01:00:53,178 - warp_api - INFO - startup_tasks:565 -   GET  /api/auth/status    - JWT认证状态
+2025-10-16 01:00:53,179 - warp_api - INFO - startup_tasks:566 -   POST /api/auth/refresh   - 刷新JWT token
+2025-10-16 01:00:53,180 - warp_api - INFO - startup_tasks:567 -   GET  /api/auth/user_id   - 获取当前用户ID
+2025-10-16 01:00:53,180 - warp_api - INFO - startup_tasks:568 -   GET  /api/packets/history - 数据包历史记录
+2025-10-16 01:00:53,181 - warp_api - INFO - startup_tasks:569 -   WS   /ws                 - WebSocket实时监控
+2025-10-16 01:00:53,181 - warp_api - INFO - startup_tasks:570 - ----------------------------------------
+2025-10-16 01:00:53,182 - warp_api - INFO - startup_tasks:571 - 测试命令:
+2025-10-16 01:00:53,183 - warp_api - INFO - startup_tasks:572 -   uv run main.py --test basic    - 运行基础测试
+2025-10-16 01:00:53,183 - warp_api - INFO - startup_tasks:573 -   uv run main.py --list          - 查看所有测试场景
+2025-10-16 01:00:53,184 - warp_api - INFO - startup_tasks:574 - ============================================================
+2025-10-16 01:27:09,191 - warp_api - INFO - set_log_file:119 - Logging redirected to: D:\project_github\Warp2Api_Plus\logs\warp_server.log
+2025-10-16 01:27:09,193 - warp_api - WARNING - create_app:252 - 静态文件目录不存在，GUI界面将不可用
+2025-10-16 01:27:09,263 - warp_api - INFO - startup_tasks:503 - ============================================================
+2025-10-16 01:27:09,265 - warp_api - INFO - startup_tasks:504 - Warp Protobuf编解码服务器启动
+2025-10-16 01:27:09,265 - warp_api - INFO - startup_tasks:505 - ============================================================
+2025-10-16 01:27:09,267 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: request.proto
+2025-10-16 01:27:09,267 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: response.proto
+2025-10-16 01:27:09,268 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: task.proto
+2025-10-16 01:27:09,269 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: attachment.proto
+2025-10-16 01:27:09,270 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: file_content.proto
+2025-10-16 01:27:09,270 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: input_context.proto
+2025-10-16 01:27:09,271 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: citations.proto
+2025-10-16 01:27:09,274 - warp_api - INFO - _find_proto_files:60 - Selected 7 proto files for compilation
+2025-10-16 01:27:09,344 - warp_api - INFO - log:73 - proto loaded: 200 message type(s)
+2025-10-16 01:27:09,345 - warp_api - INFO - startup_tasks:512 - ✅ Protobuf运行时初始化成功
+2025-10-16 01:27:09,346 - warp_api - WARNING - startup_tasks:525 - ⚠️ 未找到JWT token，尝试获取访问token用于额度初始化…
+2025-10-16 01:27:09,347 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 01:27:12,972 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 01:27:12,972 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 01:27:12,973 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 01:27:12,974 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 01:27:15,243 - warp_api - INFO - _exchange_id_token_for_refresh_token:379 - 直连
+2025-10-16 01:27:16,840 - warp_api - INFO - update_env_refresh_token:155 - Updated .env with WARP_REFRESH_TOKEN
+2025-10-16 01:27:16,841 - warp_api - INFO - acquire_anonymous_access_token:465 - 直连
+2025-10-16 01:27:18,733 - warp_api - INFO - update_env_file:144 - Updated .env file with new JWT token
+2025-10-16 01:27:18,735 - warp_api - WARNING - get_current_account_info:340 - get_current_account_info在新架构中已弃用，返回None
+2025-10-16 01:27:18,735 - warp_api - INFO - startup_tasks:535 - ✅ 匿名访问token申请成功
+2025-10-16 01:27:18,736 - warp_api - INFO - startup_tasks:548 - ----------------------------------------
+2025-10-16 01:27:18,737 - warp_api - INFO - startup_tasks:549 - 可用的API端点:
+2025-10-16 01:27:18,738 - warp_api - INFO - startup_tasks:550 -   GET  /                   - 服务信息
+2025-10-16 01:27:18,738 - warp_api - INFO - startup_tasks:551 -   GET  /healthz            - 健康检查
+2025-10-16 01:27:18,739 - warp_api - INFO - startup_tasks:552 -   GET  /gui                - Web GUI界面
+2025-10-16 01:27:18,740 - warp_api - INFO - startup_tasks:553 -   POST /api/encode         - JSON -> Protobuf编码
+2025-10-16 01:27:18,741 - warp_api - INFO - startup_tasks:554 -   POST /api/decode         - Protobuf -> JSON解码
+2025-10-16 01:27:18,742 - warp_api - INFO - startup_tasks:555 -   POST /api/stream-decode  - 流式protobuf解码
+2025-10-16 01:27:18,742 - warp_api - INFO - startup_tasks:556 -   POST /api/warp/send      - JSON -> Protobuf -> Warp API转发
+2025-10-16 01:27:18,743 - warp_api - INFO - startup_tasks:557 -   POST /api/warp/send_stream - JSON -> Protobuf -> Warp API转发(返回解析事件)
+2025-10-16 01:27:18,744 - warp_api - INFO - startup_tasks:560 -   POST /api/warp/send_stream_sse - JSON -> Protobuf -> Warp API转发(实时SSE，事件已解析)
+2025-10-16 01:27:18,744 - warp_api - INFO - startup_tasks:563 -   POST /api/warp/graphql/* - GraphQL请求转发到Warp API（带鉴权）
+2025-10-16 01:27:18,745 - warp_api - INFO - startup_tasks:564 -   GET  /api/schemas        - Protobuf schema信息
+2025-10-16 01:27:18,746 - warp_api - INFO - startup_tasks:565 -   GET  /api/auth/status    - JWT认证状态
+2025-10-16 01:27:18,747 - warp_api - INFO - startup_tasks:566 -   POST /api/auth/refresh   - 刷新JWT token
+2025-10-16 01:27:18,747 - warp_api - INFO - startup_tasks:567 -   GET  /api/auth/user_id   - 获取当前用户ID
+2025-10-16 01:27:18,748 - warp_api - INFO - startup_tasks:568 -   GET  /api/packets/history - 数据包历史记录
+2025-10-16 01:27:18,749 - warp_api - INFO - startup_tasks:569 -   WS   /ws                 - WebSocket实时监控
+2025-10-16 01:27:18,750 - warp_api - INFO - startup_tasks:570 - ----------------------------------------
+2025-10-16 01:27:18,751 - warp_api - INFO - startup_tasks:571 - 测试命令:
+2025-10-16 01:27:18,751 - warp_api - INFO - startup_tasks:572 -   uv run main.py --test basic    - 运行基础测试
+2025-10-16 01:27:18,752 - warp_api - INFO - startup_tasks:573 -   uv run main.py --list          - 查看所有测试场景
+2025-10-16 01:27:18,753 - warp_api - INFO - startup_tasks:574 - ============================================================
+2025-10-16 01:27:30,630 - warp_api - INFO - set_log_file:119 - Logging redirected to: D:\project_github\Warp2Api_Plus\logs\warp_server.log
+2025-10-16 01:27:30,631 - warp_api - WARNING - create_app:252 - 静态文件目录不存在，GUI界面将不可用
+2025-10-16 01:27:30,702 - warp_api - INFO - startup_tasks:503 - ============================================================
+2025-10-16 01:27:30,703 - warp_api - INFO - startup_tasks:504 - Warp Protobuf编解码服务器启动
+2025-10-16 01:27:30,703 - warp_api - INFO - startup_tasks:505 - ============================================================
+2025-10-16 01:27:30,705 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: request.proto
+2025-10-16 01:27:30,706 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: response.proto
+2025-10-16 01:27:30,707 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: task.proto
+2025-10-16 01:27:30,708 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: attachment.proto
+2025-10-16 01:27:30,708 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: file_content.proto
+2025-10-16 01:27:30,709 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: input_context.proto
+2025-10-16 01:27:30,710 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: citations.proto
+2025-10-16 01:27:30,710 - warp_api - INFO - _find_proto_files:60 - Selected 7 proto files for compilation
+2025-10-16 01:27:30,770 - warp_api - INFO - log:73 - proto loaded: 200 message type(s)
+2025-10-16 01:27:30,771 - warp_api - INFO - startup_tasks:512 - ✅ Protobuf运行时初始化成功
+2025-10-16 01:27:30,774 - warp_api - INFO - startup_tasks:523 - ✅ JWT token有效
+2025-10-16 01:27:30,775 - warp_api - INFO - startup_tasks:548 - ----------------------------------------
+2025-10-16 01:27:30,776 - warp_api - INFO - startup_tasks:549 - 可用的API端点:
+2025-10-16 01:27:30,776 - warp_api - INFO - startup_tasks:550 -   GET  /                   - 服务信息
+2025-10-16 01:27:30,777 - warp_api - INFO - startup_tasks:551 -   GET  /healthz            - 健康检查
+2025-10-16 01:27:30,778 - warp_api - INFO - startup_tasks:552 -   GET  /gui                - Web GUI界面
+2025-10-16 01:27:30,778 - warp_api - INFO - startup_tasks:553 -   POST /api/encode         - JSON -> Protobuf编码
+2025-10-16 01:27:30,779 - warp_api - INFO - startup_tasks:554 -   POST /api/decode         - Protobuf -> JSON解码
+2025-10-16 01:27:30,780 - warp_api - INFO - startup_tasks:555 -   POST /api/stream-decode  - 流式protobuf解码
+2025-10-16 01:27:30,781 - warp_api - INFO - startup_tasks:556 -   POST /api/warp/send      - JSON -> Protobuf -> Warp API转发
+2025-10-16 01:27:30,782 - warp_api - INFO - startup_tasks:557 -   POST /api/warp/send_stream - JSON -> Protobuf -> Warp API转发(返回解析事件)
+2025-10-16 01:27:30,782 - warp_api - INFO - startup_tasks:560 -   POST /api/warp/send_stream_sse - JSON -> Protobuf -> Warp API转发(实时SSE，事件已解析)
+2025-10-16 01:27:30,783 - warp_api - INFO - startup_tasks:563 -   POST /api/warp/graphql/* - GraphQL请求转发到Warp API（带鉴权）
+2025-10-16 01:27:30,784 - warp_api - INFO - startup_tasks:564 -   GET  /api/schemas        - Protobuf schema信息
+2025-10-16 01:27:30,785 - warp_api - INFO - startup_tasks:565 -   GET  /api/auth/status    - JWT认证状态
+2025-10-16 01:27:30,786 - warp_api - INFO - startup_tasks:566 -   POST /api/auth/refresh   - 刷新JWT token
+2025-10-16 01:27:30,787 - warp_api - INFO - startup_tasks:567 -   GET  /api/auth/user_id   - 获取当前用户ID
+2025-10-16 01:27:30,788 - warp_api - INFO - startup_tasks:568 -   GET  /api/packets/history - 数据包历史记录
+2025-10-16 01:27:30,788 - warp_api - INFO - startup_tasks:569 -   WS   /ws                 - WebSocket实时监控
+2025-10-16 01:27:30,789 - warp_api - INFO - startup_tasks:570 - ----------------------------------------
+2025-10-16 01:27:30,790 - warp_api - INFO - startup_tasks:571 - 测试命令:
+2025-10-16 01:27:30,791 - warp_api - INFO - startup_tasks:572 -   uv run main.py --test basic    - 运行基础测试
+2025-10-16 01:27:30,792 - warp_api - INFO - startup_tasks:573 -   uv run main.py --list          - 查看所有测试场景
+2025-10-16 01:27:30,793 - warp_api - INFO - startup_tasks:574 - ============================================================
+2025-10-16 01:27:30,795 - warp_api - INFO - lifespan:204 - 服务器正在关闭...
+2025-10-16 01:27:30,796 - warp_api - INFO - lifespan:207 - 账号池会话已释放
+2025-10-16 01:30:12,805 - warp_api - INFO - set_log_file:119 - Logging redirected to: D:\project_github\Warp2Api_Plus\logs\warp_server.log
+2025-10-16 01:30:12,806 - warp_api - WARNING - create_app:252 - 静态文件目录不存在，GUI界面将不可用
+2025-10-16 01:30:12,861 - warp_api - INFO - startup_tasks:503 - ============================================================
+2025-10-16 01:30:12,862 - warp_api - INFO - startup_tasks:504 - Warp Protobuf编解码服务器启动
+2025-10-16 01:30:12,862 - warp_api - INFO - startup_tasks:505 - ============================================================
+2025-10-16 01:30:12,863 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: request.proto
+2025-10-16 01:30:12,864 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: response.proto
+2025-10-16 01:30:12,864 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: task.proto
+2025-10-16 01:30:12,865 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: attachment.proto
+2025-10-16 01:30:12,865 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: file_content.proto
+2025-10-16 01:30:12,866 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: input_context.proto
+2025-10-16 01:30:12,866 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: citations.proto
+2025-10-16 01:30:12,867 - warp_api - INFO - _find_proto_files:60 - Selected 7 proto files for compilation
+2025-10-16 01:30:12,913 - warp_api - INFO - log:73 - proto loaded: 200 message type(s)
+2025-10-16 01:30:12,914 - warp_api - INFO - startup_tasks:512 - ✅ Protobuf运行时初始化成功
+2025-10-16 01:30:12,916 - warp_api - INFO - startup_tasks:523 - ✅ JWT token有效
+2025-10-16 01:30:12,916 - warp_api - INFO - startup_tasks:548 - ----------------------------------------
+2025-10-16 01:30:12,917 - warp_api - INFO - startup_tasks:549 - 可用的API端点:
+2025-10-16 01:30:12,917 - warp_api - INFO - startup_tasks:550 -   GET  /                   - 服务信息
+2025-10-16 01:30:12,918 - warp_api - INFO - startup_tasks:551 -   GET  /healthz            - 健康检查
+2025-10-16 01:30:12,918 - warp_api - INFO - startup_tasks:552 -   GET  /gui                - Web GUI界面
+2025-10-16 01:30:12,919 - warp_api - INFO - startup_tasks:553 -   POST /api/encode         - JSON -> Protobuf编码
+2025-10-16 01:30:12,919 - warp_api - INFO - startup_tasks:554 -   POST /api/decode         - Protobuf -> JSON解码
+2025-10-16 01:30:12,920 - warp_api - INFO - startup_tasks:555 -   POST /api/stream-decode  - 流式protobuf解码
+2025-10-16 01:30:12,920 - warp_api - INFO - startup_tasks:556 -   POST /api/warp/send      - JSON -> Protobuf -> Warp API转发
+2025-10-16 01:30:12,921 - warp_api - INFO - startup_tasks:557 -   POST /api/warp/send_stream - JSON -> Protobuf -> Warp API转发(返回解析事件)
+2025-10-16 01:30:12,921 - warp_api - INFO - startup_tasks:560 -   POST /api/warp/send_stream_sse - JSON -> Protobuf -> Warp API转发(实时SSE，事件已解析)
+2025-10-16 01:30:12,922 - warp_api - INFO - startup_tasks:563 -   POST /api/warp/graphql/* - GraphQL请求转发到Warp API（带鉴权）
+2025-10-16 01:30:12,922 - warp_api - INFO - startup_tasks:564 -   GET  /api/schemas        - Protobuf schema信息
+2025-10-16 01:30:12,923 - warp_api - INFO - startup_tasks:565 -   GET  /api/auth/status    - JWT认证状态
+2025-10-16 01:30:12,923 - warp_api - INFO - startup_tasks:566 -   POST /api/auth/refresh   - 刷新JWT token
+2025-10-16 01:30:12,923 - warp_api - INFO - startup_tasks:567 -   GET  /api/auth/user_id   - 获取当前用户ID
+2025-10-16 01:30:12,924 - warp_api - INFO - startup_tasks:568 -   GET  /api/packets/history - 数据包历史记录
+2025-10-16 01:30:12,924 - warp_api - INFO - startup_tasks:569 -   WS   /ws                 - WebSocket实时监控
+2025-10-16 01:30:12,925 - warp_api - INFO - startup_tasks:570 - ----------------------------------------
+2025-10-16 01:30:12,925 - warp_api - INFO - startup_tasks:571 - 测试命令:
+2025-10-16 01:30:12,926 - warp_api - INFO - startup_tasks:572 -   uv run main.py --test basic    - 运行基础测试
+2025-10-16 01:30:12,926 - warp_api - INFO - startup_tasks:573 -   uv run main.py --list          - 查看所有测试场景
+2025-10-16 01:30:12,927 - warp_api - INFO - startup_tasks:574 - ============================================================
+2025-10-16 01:30:12,928 - warp_api - INFO - lifespan:204 - 服务器正在关闭...
+2025-10-16 01:30:12,928 - warp_api - INFO - lifespan:207 - 账号池会话已释放
+2025-10-16 02:02:21,695 - warp_api - INFO - set_log_file:119 - Logging redirected to: D:\project_github\Warp2Api_Plus\logs\warp_server.log
+2025-10-16 02:02:21,696 - warp_api - WARNING - create_app:252 - 静态文件目录不存在，GUI界面将不可用
+2025-10-16 02:02:21,755 - warp_api - INFO - startup_tasks:503 - ============================================================
+2025-10-16 02:02:21,756 - warp_api - INFO - startup_tasks:504 - Warp Protobuf编解码服务器启动
+2025-10-16 02:02:21,757 - warp_api - INFO - startup_tasks:505 - ============================================================
+2025-10-16 02:02:21,758 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: request.proto
+2025-10-16 02:02:21,759 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: response.proto
+2025-10-16 02:02:21,760 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: task.proto
+2025-10-16 02:02:21,760 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: attachment.proto
+2025-10-16 02:02:21,761 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: file_content.proto
+2025-10-16 02:02:21,762 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: input_context.proto
+2025-10-16 02:02:21,762 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: citations.proto
+2025-10-16 02:02:21,763 - warp_api - INFO - _find_proto_files:60 - Selected 7 proto files for compilation
+2025-10-16 02:02:21,814 - warp_api - INFO - log:73 - proto loaded: 200 message type(s)
+2025-10-16 02:02:21,815 - warp_api - INFO - startup_tasks:512 - ✅ Protobuf运行时初始化成功
+2025-10-16 02:02:21,817 - warp_api - INFO - startup_tasks:523 - ✅ JWT token有效
+2025-10-16 02:02:21,818 - warp_api - INFO - startup_tasks:548 - ----------------------------------------
+2025-10-16 02:02:21,818 - warp_api - INFO - startup_tasks:549 - 可用的API端点:
+2025-10-16 02:02:21,819 - warp_api - INFO - startup_tasks:550 -   GET  /                   - 服务信息
+2025-10-16 02:02:21,820 - warp_api - INFO - startup_tasks:551 -   GET  /healthz            - 健康检查
+2025-10-16 02:02:21,820 - warp_api - INFO - startup_tasks:552 -   GET  /gui                - Web GUI界面
+2025-10-16 02:02:21,821 - warp_api - INFO - startup_tasks:553 -   POST /api/encode         - JSON -> Protobuf编码
+2025-10-16 02:02:21,822 - warp_api - INFO - startup_tasks:554 -   POST /api/decode         - Protobuf -> JSON解码
+2025-10-16 02:02:21,822 - warp_api - INFO - startup_tasks:555 -   POST /api/stream-decode  - 流式protobuf解码
+2025-10-16 02:02:21,823 - warp_api - INFO - startup_tasks:556 -   POST /api/warp/send      - JSON -> Protobuf -> Warp API转发
+2025-10-16 02:02:21,824 - warp_api - INFO - startup_tasks:557 -   POST /api/warp/send_stream - JSON -> Protobuf -> Warp API转发(返回解析事件)
+2025-10-16 02:02:21,824 - warp_api - INFO - startup_tasks:560 -   POST /api/warp/send_stream_sse - JSON -> Protobuf -> Warp API转发(实时SSE，事件已解析)
+2025-10-16 02:02:21,825 - warp_api - INFO - startup_tasks:563 -   POST /api/warp/graphql/* - GraphQL请求转发到Warp API（带鉴权）
+2025-10-16 02:02:21,826 - warp_api - INFO - startup_tasks:564 -   GET  /api/schemas        - Protobuf schema信息
+2025-10-16 02:02:21,827 - warp_api - INFO - startup_tasks:565 -   GET  /api/auth/status    - JWT认证状态
+2025-10-16 02:02:21,828 - warp_api - INFO - startup_tasks:566 -   POST /api/auth/refresh   - 刷新JWT token
+2025-10-16 02:02:21,828 - warp_api - INFO - startup_tasks:567 -   GET  /api/auth/user_id   - 获取当前用户ID
+2025-10-16 02:02:21,829 - warp_api - INFO - startup_tasks:568 -   GET  /api/packets/history - 数据包历史记录
+2025-10-16 02:02:21,830 - warp_api - INFO - startup_tasks:569 -   WS   /ws                 - WebSocket实时监控
+2025-10-16 02:02:21,830 - warp_api - INFO - startup_tasks:570 - ----------------------------------------
+2025-10-16 02:02:21,831 - warp_api - INFO - startup_tasks:571 - 测试命令:
+2025-10-16 02:02:21,832 - warp_api - INFO - startup_tasks:572 -   uv run main.py --test basic    - 运行基础测试
+2025-10-16 02:02:21,832 - warp_api - INFO - startup_tasks:573 -   uv run main.py --list          - 查看所有测试场景
+2025-10-16 02:02:21,833 - warp_api - INFO - startup_tasks:574 - ============================================================
+2025-10-16 02:02:21,835 - warp_api - INFO - lifespan:204 - 服务器正在关闭...
+2025-10-16 02:02:21,835 - warp_api - INFO - lifespan:207 - 账号池会话已释放
+2025-10-16 02:11:01,854 - warp_api - INFO - set_log_file:119 - Logging redirected to: D:\project_github\Warp2Api_Plus\logs\warp_server.log
+2025-10-16 02:11:01,856 - warp_api - WARNING - create_app:252 - 静态文件目录不存在，GUI界面将不可用
+2025-10-16 02:11:01,920 - warp_api - INFO - startup_tasks:503 - ============================================================
+2025-10-16 02:11:01,921 - warp_api - INFO - startup_tasks:504 - Warp Protobuf编解码服务器启动
+2025-10-16 02:11:01,921 - warp_api - INFO - startup_tasks:505 - ============================================================
+2025-10-16 02:11:01,922 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: request.proto
+2025-10-16 02:11:01,923 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: response.proto
+2025-10-16 02:11:01,924 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: task.proto
+2025-10-16 02:11:01,924 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: attachment.proto
+2025-10-16 02:11:01,925 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: file_content.proto
+2025-10-16 02:11:01,926 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: input_context.proto
+2025-10-16 02:11:01,926 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: citations.proto
+2025-10-16 02:11:01,927 - warp_api - INFO - _find_proto_files:60 - Selected 7 proto files for compilation
+2025-10-16 02:11:01,980 - warp_api - INFO - log:73 - proto loaded: 200 message type(s)
+2025-10-16 02:11:01,982 - warp_api - INFO - startup_tasks:512 - ✅ Protobuf运行时初始化成功
+2025-10-16 02:11:01,984 - warp_api - INFO - startup_tasks:523 - ✅ JWT token有效
+2025-10-16 02:11:01,985 - warp_api - INFO - startup_tasks:548 - ----------------------------------------
+2025-10-16 02:11:01,986 - warp_api - INFO - startup_tasks:549 - 可用的API端点:
+2025-10-16 02:11:01,986 - warp_api - INFO - startup_tasks:550 -   GET  /                   - 服务信息
+2025-10-16 02:11:01,987 - warp_api - INFO - startup_tasks:551 -   GET  /healthz            - 健康检查
+2025-10-16 02:11:01,988 - warp_api - INFO - startup_tasks:552 -   GET  /gui                - Web GUI界面
+2025-10-16 02:11:01,989 - warp_api - INFO - startup_tasks:553 -   POST /api/encode         - JSON -> Protobuf编码
+2025-10-16 02:11:01,989 - warp_api - INFO - startup_tasks:554 -   POST /api/decode         - Protobuf -> JSON解码
+2025-10-16 02:11:01,990 - warp_api - INFO - startup_tasks:555 -   POST /api/stream-decode  - 流式protobuf解码
+2025-10-16 02:11:01,991 - warp_api - INFO - startup_tasks:556 -   POST /api/warp/send      - JSON -> Protobuf -> Warp API转发
+2025-10-16 02:11:01,991 - warp_api - INFO - startup_tasks:557 -   POST /api/warp/send_stream - JSON -> Protobuf -> Warp API转发(返回解析事件)
+2025-10-16 02:11:01,992 - warp_api - INFO - startup_tasks:560 -   POST /api/warp/send_stream_sse - JSON -> Protobuf -> Warp API转发(实时SSE，事件已解析)
+2025-10-16 02:11:01,993 - warp_api - INFO - startup_tasks:563 -   POST /api/warp/graphql/* - GraphQL请求转发到Warp API（带鉴权）
+2025-10-16 02:11:01,993 - warp_api - INFO - startup_tasks:564 -   GET  /api/schemas        - Protobuf schema信息
+2025-10-16 02:11:01,994 - warp_api - INFO - startup_tasks:565 -   GET  /api/auth/status    - JWT认证状态
+2025-10-16 02:11:01,995 - warp_api - INFO - startup_tasks:566 -   POST /api/auth/refresh   - 刷新JWT token
+2025-10-16 02:11:01,995 - warp_api - INFO - startup_tasks:567 -   GET  /api/auth/user_id   - 获取当前用户ID
+2025-10-16 02:11:01,996 - warp_api - INFO - startup_tasks:568 -   GET  /api/packets/history - 数据包历史记录
+2025-10-16 02:11:01,997 - warp_api - INFO - startup_tasks:569 -   WS   /ws                 - WebSocket实时监控
+2025-10-16 02:11:01,997 - warp_api - INFO - startup_tasks:570 - ----------------------------------------
+2025-10-16 02:11:01,998 - warp_api - INFO - startup_tasks:571 - 测试命令:
+2025-10-16 02:11:01,999 - warp_api - INFO - startup_tasks:572 -   uv run main.py --test basic    - 运行基础测试
+2025-10-16 02:11:01,999 - warp_api - INFO - startup_tasks:573 -   uv run main.py --list          - 查看所有测试场景
+2025-10-16 02:11:02,000 - warp_api - INFO - startup_tasks:574 - ============================================================
+2025-10-16 02:11:02,002 - warp_api - INFO - lifespan:204 - 服务器正在关闭...
+2025-10-16 02:11:02,002 - warp_api - INFO - lifespan:207 - 账号池会话已释放
+2025-10-16 02:15:02,998 - warp_api - INFO - set_log_file:119 - Logging redirected to: D:\project_github\Warp2Api_Plus\logs\warp_server.log
+2025-10-16 02:15:02,999 - warp_api - WARNING - create_app:252 - 静态文件目录不存在，GUI界面将不可用
+2025-10-16 02:15:03,060 - warp_api - INFO - startup_tasks:503 - ============================================================
+2025-10-16 02:15:03,060 - warp_api - INFO - startup_tasks:504 - Warp Protobuf编解码服务器启动
+2025-10-16 02:15:03,061 - warp_api - INFO - startup_tasks:505 - ============================================================
+2025-10-16 02:15:03,062 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: request.proto
+2025-10-16 02:15:03,063 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: response.proto
+2025-10-16 02:15:03,063 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: task.proto
+2025-10-16 02:15:03,064 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: attachment.proto
+2025-10-16 02:15:03,065 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: file_content.proto
+2025-10-16 02:15:03,065 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: input_context.proto
+2025-10-16 02:15:03,066 - warp_api - DEBUG - _find_proto_files:46 - Found essential proto file: citations.proto
+2025-10-16 02:15:03,067 - warp_api - INFO - _find_proto_files:60 - Selected 7 proto files for compilation
+2025-10-16 02:15:03,115 - warp_api - INFO - log:73 - proto loaded: 200 message type(s)
+2025-10-16 02:15:03,116 - warp_api - INFO - startup_tasks:512 - ✅ Protobuf运行时初始化成功
+2025-10-16 02:15:03,118 - warp_api - INFO - startup_tasks:523 - ✅ JWT token有效
+2025-10-16 02:15:03,119 - warp_api - INFO - startup_tasks:548 - ----------------------------------------
+2025-10-16 02:15:03,120 - warp_api - INFO - startup_tasks:549 - 可用的API端点:
+2025-10-16 02:15:03,120 - warp_api - INFO - startup_tasks:550 -   GET  /                   - 服务信息
+2025-10-16 02:15:03,121 - warp_api - INFO - startup_tasks:551 -   GET  /healthz            - 健康检查
+2025-10-16 02:15:03,122 - warp_api - INFO - startup_tasks:552 -   GET  /gui                - Web GUI界面
+2025-10-16 02:15:03,123 - warp_api - INFO - startup_tasks:553 -   POST /api/encode         - JSON -> Protobuf编码
+2025-10-16 02:15:03,123 - warp_api - INFO - startup_tasks:554 -   POST /api/decode         - Protobuf -> JSON解码
+2025-10-16 02:15:03,124 - warp_api - INFO - startup_tasks:555 -   POST /api/stream-decode  - 流式protobuf解码
+2025-10-16 02:15:03,125 - warp_api - INFO - startup_tasks:556 -   POST /api/warp/send      - JSON -> Protobuf -> Warp API转发
+2025-10-16 02:15:03,125 - warp_api - INFO - startup_tasks:557 -   POST /api/warp/send_stream - JSON -> Protobuf -> Warp API转发(返回解析事件)
+2025-10-16 02:15:03,126 - warp_api - INFO - startup_tasks:560 -   POST /api/warp/send_stream_sse - JSON -> Protobuf -> Warp API转发(实时SSE，事件已解析)
+2025-10-16 02:15:03,126 - warp_api - INFO - startup_tasks:563 -   POST /api/warp/graphql/* - GraphQL请求转发到Warp API（带鉴权）
+2025-10-16 02:15:03,127 - warp_api - INFO - startup_tasks:564 -   GET  /api/schemas        - Protobuf schema信息
+2025-10-16 02:15:03,128 - warp_api - INFO - startup_tasks:565 -   GET  /api/auth/status    - JWT认证状态
+2025-10-16 02:15:03,128 - warp_api - INFO - startup_tasks:566 -   POST /api/auth/refresh   - 刷新JWT token
+2025-10-16 02:15:03,129 - warp_api - INFO - startup_tasks:567 -   GET  /api/auth/user_id   - 获取当前用户ID
+2025-10-16 02:15:03,130 - warp_api - INFO - startup_tasks:568 -   GET  /api/packets/history - 数据包历史记录
+2025-10-16 02:15:03,130 - warp_api - INFO - startup_tasks:569 -   WS   /ws                 - WebSocket实时监控
+2025-10-16 02:15:03,131 - warp_api - INFO - startup_tasks:570 - ----------------------------------------
+2025-10-16 02:15:03,131 - warp_api - INFO - startup_tasks:571 - 测试命令:
+2025-10-16 02:15:03,132 - warp_api - INFO - startup_tasks:572 -   uv run main.py --test basic    - 运行基础测试
+2025-10-16 02:15:03,133 - warp_api - INFO - startup_tasks:573 -   uv run main.py --list          - 查看所有测试场景
+2025-10-16 02:15:03,133 - warp_api - INFO - startup_tasks:574 - ============================================================
+2025-10-16 02:15:03,135 - warp_api - INFO - lifespan:204 - 服务器正在关闭...
+2025-10-16 02:15:03,135 - warp_api - INFO - lifespan:207 - 账号池会话已释放
+2025-10-16 02:18:34,902 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 1)。尝试强制获取新账号token...
+2025-10-16 02:18:34,903 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:18:36,930 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:18:36,931 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:18:36,932 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:18:36,932 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:18:40,060 - warp_api - INFO - _exchange_id_token_for_refresh_token:379 - 直连
+2025-10-16 02:18:41,613 - warp_api - INFO - update_env_refresh_token:155 - Updated .env with WARP_REFRESH_TOKEN
+2025-10-16 02:18:41,614 - warp_api - INFO - acquire_anonymous_access_token:465 - 直连
+2025-10-16 02:18:43,329 - warp_api - INFO - update_env_file:144 - Updated .env file with new JWT token
+2025-10-16 02:18:43,330 - warp_api - INFO - _agen:621 - ✅ 获取新账号token成功，将在下一轮重试
+2025-10-16 02:18:43,330 - warp_api - INFO - _agen:512 - 开始第 2/5 轮总体重试...
+2025-10-16 02:18:46,734 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 2)。尝试强制获取新账号token...
+2025-10-16 02:18:46,735 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:18:50,072 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:18:50,073 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:18:50,074 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:18:50,075 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:18:52,971 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:18:53,484 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:18:55,328 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:18:55,842 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:18:58,298 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:18:58,298 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 2/5, proxy 1/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:18:59,619 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 2)。尝试强制获取新账号token...
+2025-10-16 02:18:59,620 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:19:02,684 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:19:02,685 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:19:02,686 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:19:02,687 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:19:04,544 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:19:05,044 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:19:06,678 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:19:07,178 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:19:08,811 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:19:08,811 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 2/5, proxy 2/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:19:09,972 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 2)。尝试强制获取新账号token...
+2025-10-16 02:19:09,972 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:19:12,112 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:19:12,113 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:19:12,114 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:19:12,115 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:19:13,675 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:19:14,181 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:19:15,732 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:19:16,259 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:19:18,983 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:19:18,984 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 2/5, proxy 3/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:19:20,210 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 2)。尝试强制获取新账号token...
+2025-10-16 02:19:20,211 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:19:23,636 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:19:23,637 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:19:23,638 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:19:23,639 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:19:25,331 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:19:25,817 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:19:26,954 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:19:27,460 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:19:29,078 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:19:29,078 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 2/5, proxy 4/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:19:30,348 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 2)。尝试强制获取新账号token...
+2025-10-16 02:19:30,349 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:19:32,293 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:19:32,294 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:19:32,294 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:19:32,295 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:19:34,036 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:19:34,539 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:19:36,216 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:19:36,738 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:19:38,554 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:19:38,555 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 2/5, proxy 5/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:19:39,793 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 2)。尝试强制获取新账号token...
+2025-10-16 02:19:39,794 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:19:42,847 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:19:42,848 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:19:42,848 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:19:42,849 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:19:44,891 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:19:45,395 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:19:47,143 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:19:47,661 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:19:52,665 - warp_api - WARNING - _create_anonymous_user:337 - CreateAnonymousUser SSL/代理错误 (attempt 3/3): 
+2025-10-16 02:19:52,666 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser SSL error: 
+2025-10-16 02:19:52,667 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 2/5, proxy 6/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:19:58,410 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 2)。尝试强制获取新账号token...
+2025-10-16 02:19:58,411 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:20:01,161 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:20:01,162 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:20:01,162 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:20:01,163 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:20:03,030 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:20:03,536 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:20:05,412 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:20:05,896 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:20:07,342 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:20:07,342 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 2/5, proxy 7/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:20:07,343 - warp_api - INFO - _agen:637 - 第 2 轮所有代理失败，准备下一轮...
+2025-10-16 02:20:07,344 - warp_api - INFO - _agen:512 - 开始第 3/5 轮总体重试...
+2025-10-16 02:20:12,335 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 3)。尝试强制获取新账号token...
+2025-10-16 02:20:12,336 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:20:15,517 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:20:15,518 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:20:15,518 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:20:15,519 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:20:17,659 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:20:18,165 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:20:20,118 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:20:20,625 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:20:42,442 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 1)。尝试强制获取新账号token...
+2025-10-16 02:20:42,443 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:20:46,405 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:20:46,406 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:20:46,407 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:20:46,407 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:20:47,895 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:20:48,415 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:20:50,327 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:20:50,834 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:20:52,581 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:20:52,582 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 1/5, proxy 1/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:20:53,708 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 1)。尝试强制获取新账号token...
+2025-10-16 02:20:53,709 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:20:56,033 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:20:56,035 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:20:56,035 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:20:56,036 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:20:57,700 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:20:58,201 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:20:59,886 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:21:00,396 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:02,206 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:21:02,206 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 1/5, proxy 2/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:21:03,537 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 1)。尝试强制获取新账号token...
+2025-10-16 02:21:03,538 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:21:06,508 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:21:06,509 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:21:06,510 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:21:06,511 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:08,212 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:21:08,739 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:10,069 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:21:10,576 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:12,028 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:21:12,029 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 1/5, proxy 3/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:21:13,471 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 1)。尝试强制获取新账号token...
+2025-10-16 02:21:13,472 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:21:17,146 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:21:17,147 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:21:17,148 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:21:17,149 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:19,105 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:21:19,612 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:21,287 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:21:21,784 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:23,925 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:21:23,926 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 1/5, proxy 4/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:21:25,361 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 1)。尝试强制获取新账号token...
+2025-10-16 02:21:25,362 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:21:27,707 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:21:27,708 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:21:27,709 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:21:27,709 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:29,402 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:21:29,913 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:31,269 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:21:31,762 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:33,235 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:21:33,235 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 1/5, proxy 5/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:21:34,463 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 1)。尝试强制获取新账号token...
+2025-10-16 02:21:34,464 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:21:36,108 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:21:36,109 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:21:36,110 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:21:36,110 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:37,870 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:21:38,384 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:39,761 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:21:40,279 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:41,700 - warp_api - ERROR - acquire_pool_or_anonymous_token:279 - 获取临时账号失败: CreateAnonymousUser failed: HTTP 429 <!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>429</title>429 Too Many Requests
+2025-10-16 02:21:41,700 - warp_api - ERROR - _agen:628 - Warp API HTTP error 429 (attempt 1/5, proxy 6/7): {"error":"No remaining quota: No AI requests remaining"}
+2025-10-16 02:21:42,759 - warp_api - WARNING - _agen:614 - Warp API 返回 429 (额度用尽, SSE 代理, attempt 1)。尝试强制获取新账号token...
+2025-10-16 02:21:42,759 - warp_api - INFO - acquire_session:37 - 正在从账号池服务获取新会话: http://localhost:8019
+2025-10-16 02:21:46,399 - warp_api - ERROR - acquire_session:54 - 分配账号失败: HTTP 502 
+2025-10-16 02:21:46,400 - warp_api - WARNING - acquire_pool_or_anonymous_token:270 - 账号池服务获取会话失败，降级到临时账号
+2025-10-16 02:21:46,401 - warp_api - INFO - acquire_anonymous_access_token:422 - Acquiring anonymous access token via GraphQL + Identity Toolkit…
+2025-10-16 02:21:46,401 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:48,288 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 1/3)
+2025-10-16 02:21:48,783 - warp_api - INFO - _create_anonymous_user:311 - 直连
+2025-10-16 02:21:50,180 - warp_api - WARNING - _create_anonymous_user:328 - CreateAnonymousUser失败，尝试换代理 (attempt 2/3)
+2025-10-16 02:21:50,688 - warp_api - INFO - _create_anonymous_user:311 - 直连

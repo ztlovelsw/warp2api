@@ -19,7 +19,7 @@ import time
 import uuid
 from datetime import datetime
 from typing import Dict, Any, Optional
-from urllib.parse import urlparse, parse_qs, urlencode, urlunparse
+from urllib.parse import urlparse, parse_qs, urlencode, urlunparse, quote
 
 import aiosqlite
 import httpx
@@ -39,57 +39,95 @@ logger = logging.getLogger(__name__)
 ua = UserAgent()
 
 
-# ==================== Outlook API客户端 ====================
-class OutlookAPIClient:
-    """Outlook API客户端"""
+# ==================== 临时邮箱管理器 ====================
+class TempEmailManager:
+    """临时邮箱管理器 (API版本)"""
 
-    def __init__(self, app_id: str, app_key: str):
-        self.app_id = app_id
-        self.app_key = app_key
-        self.base_url = config.OUTLOOK_BASE_URL
-        self.client = None
+    def __init__(self, task_id: int):
+        self.task_id = task_id
+        self.email = None
+        self.domains = config.TEMP_EMAIL_DOMAINS
 
-    async def __aenter__(self):
-        await self._ensure_client()
-        return self
+    def renew(self):
+        """生成一个随机的新邮箱地址"""
+        prefix = secrets.token_hex(6)
+        domain = random.choice(self.domains)
+        self.email = f"{prefix}@{domain}"
+        logger.info(f"任务 {self.task_id}: 生成临时邮箱: {self.email}")
 
-    async def __aexit__(self, exc_type, exc_val, exc_tb):
-        await self.close()
+    async def geturl(self, client: httpx.AsyncClient, timeout: int = 60) -> Optional[str]:
+        """通过API轮询获取验证链接"""
+        if not self.email:
+            raise ValueError("邮箱尚未生成,请先调用 renew() 方法")
 
-    async def _ensure_client(self):
-        if self.client is None or self.client.is_closed:
-            self.client = httpx.AsyncClient(
-                timeout=httpx.Timeout(30.0),
-                headers={
-                    'User-Agent': ua.random
-                }
-            )
+        logger.info(f"任务 {self.task_id}: 正在轮询验证邮件: {self.email}...")
 
-    async def close(self):
-        if self.client and not self.client.is_closed:
-            await self.client.aclose()
-            self.client = None
+        start_time = time.time()
+        api_url = f"{config.TEMP_EMAIL_API_URL}?email={quote(self.email)}"
+        
+        poll_count = 0
 
-    async def get_email(self, commodity_id: int, num: int) -> Dict[str, Any]:
-        """提取邮箱"""
-        await self._ensure_client()
+        while time.time() - start_time < timeout:
+            poll_count += 1
+            elapsed = int(time.time() - start_time)
+            
+            try:
+                response = await client.get(api_url, timeout=10)
+                response.raise_for_status()
+                data = response.json()
+                
+                logger.info(f"任务 {self.task_id}: 轮询 #{poll_count} (已耗时 {elapsed}s) - API响应: {data}")
 
-        url = f"{self.base_url}/getEmail.php"
-        params = {
-            'app_id': self.app_id,
-            'app_key': self.app_key,
-            'commodity_id': commodity_id,
-            'num': num
-        }
+                if data and 'emails' in data and data['emails']:
+                    logger.info(f"任务 {self.task_id}: 收到 {len(data['emails'])} 封邮件")
+                    
+                    for idx, email_data in enumerate(data['emails']):
+                        sender = email_data.get("from", "")
+                        subject = email_data.get("subject", "")
+                        content = email_data.get("content", "")
+                        html_content = email_data.get("htmlContent", "")
+                        
+                        logger.info(f"任务 {self.task_id}: 邮件 #{idx+1} - 发件人: '{sender}', 主题: '{subject}'")
+                        logger.info(f"任务 {self.task_id}: 邮件内容前500字符:\n{content[:500]}")
+                        
+                        # Firebase/Warp邮件特征
+                        if ("firebase" in sender.lower() or "noreply" in sender.lower() or
+                            "warp" in subject.lower() or "verify" in subject.lower() or "sign" in subject.lower() or
+                            "action" in content.lower() or "action" in html_content.lower()):
+                            
+                            logger.info(f"任务 {self.task_id}: 找到相关邮件,开始提取验证链接...")
+                            
+                            # 优先从HTML内容中提取链接
+                            search_content = html_content if html_content else content
+                            
+                            # 尝试多种链接模式匹配
+                            patterns = [
+                                (r'href=["\']([^"\']*firebaseapp\.com[^"\']*)["\']', 'href firebaseapp'),
+                                (r'href=["\']([^"\']*astral-field[^"\']+)["\']', 'href astral-field'),
+                                (r'(https://[^\s<>"\']+firebaseapp\.com[^\s<>"\']*)', 'firebaseapp pattern'),
+                                (r'(https://astral-field[^\s<>"\']+)', 'astral-field pattern'),
+                                (r'(https://[^\s<>"\']*__/auth/action[^\s<>"\']*)', 'auth/action pattern')
+                            ]
+                            
+                            for pattern, pattern_name in patterns:
+                                match = re.search(pattern, search_content)
+                                if match:
+                                    url = html.unescape(match.group(1).strip())
+                                    logger.info(f"任务 {self.task_id}: 通过 {pattern_name} 提取到验证链接: {url}")
+                                    return url
+                            
+                            logger.warning(f"任务 {self.task_id}: 找到相关邮件但所有模式都未能提取验证链接")
+                            logger.debug(f"任务 {self.task_id}: HTML内容:\n{html_content[:1000]}")
+                else:
+                    logger.debug(f"任务 {self.task_id}: 轮询 #{poll_count} - 暂无邮件")
+                        
+            except Exception as e:
+                logger.warning(f"任务 {self.task_id}: 获取邮件时出错: {e}")
 
-        try:
-            response = await self.client.get(url, params=params)
-            response.raise_for_status()
-            result = response.json()
-            return result
-        except Exception as e:
-            logger.error(f"获取邮箱失败: {e}")
-            return {"code": 500, "message": str(e), "data": None}
+            await asyncio.sleep(5)
+
+        logger.error(f"任务 {self.task_id}: 超时未收到验证邮件 (轮询{poll_count}次)")
+        return None
 
 
 # ==================== 异步代理管理器 ====================
@@ -175,13 +213,14 @@ class AsyncDatabaseManager:
 class WarpRegistrationBot:
     """Warp注册机器人"""
 
-    def __init__(self, db_manager: AsyncDatabaseManager, proxy_manager: AsyncProxyManager):
+    def __init__(self, db_manager: AsyncDatabaseManager, proxy_manager: AsyncProxyManager, task_id: int = 0):
         self.db_manager = db_manager
         self.proxy_manager = proxy_manager
         self.firebase_api_keys = config.FIREBASE_API_KEYS
         self.current_api_key_index = 0
         self.user_agent = ua.random  # 每个机器人实例一个UA
         self.async_client = None
+        self.email_manager = TempEmailManager(task_id)
 
     def get_next_api_key(self) -> str:
         """获取下一个Firebase API密钥"""
@@ -243,152 +282,27 @@ class WarpRegistrationBot:
                     "error": str(e)
                 }
 
-    async def get_new_access_token(self, refresh_token: str, client_id: str) -> Optional[str]:
-        """刷新OAuth2访问令牌"""
-        try:
-            async with httpx.AsyncClient(timeout=30) as client:
-                response = await client.post(
-                    "https://login.microsoftonline.com/common/oauth2/v2.0/token",
-                    data={
-                        'grant_type': 'refresh_token',
-                        'refresh_token': refresh_token,
-                        'client_id': client_id,
-                        'scope': 'https://graph.microsoft.com/.default'  # 添加Graph API scope
-                    }
-                )
-
-                if response.status_code == 200:
-                    return response.json().get('access_token')
-        except Exception as e:
-            logger.error(f"刷新token失败: {e}")
-
-        return None
-
-    async def wait_for_verification_email(self, access_token: str, email: str,
-                                          client_id: str, refresh_token: str,
-                                          timeout: int = 30) -> Optional[Dict[str, Any]]:
-        """等待Warp验证邮件（使用Microsoft Graph API）"""
+    async def wait_for_verification_email_temp(self, timeout: int = 300) -> Optional[Dict[str, Any]]:
+        """使用临时邮箱API等待Warp验证邮件"""
         logger.info(f"📬 等待验证邮件 (超时: {timeout}秒)...")
-        await asyncio.sleep(3)
-
-        start_time = time.time()
-        check_count = 0
-
-        while time.time() - start_time < timeout:
-            check_count += 1
-            logger.info(f"  第 {check_count} 次检查...")
-
-            try:
-                result = await self._check_email_graph(access_token)
-
-                if result:
-                    return result
-
-            except Exception as e:
-                logger.warning(f"检查邮件时出错: {e}")
-                # 如果是认证错误，尝试刷新token
-                if "401" in str(e) or "Unauthorized" in str(e):
-                    new_token = await self.get_new_access_token(refresh_token, client_id)
-                    if new_token:
-                        access_token = new_token
-                        logger.info("access_token已刷新")
-
-            await asyncio.sleep(5)
-
-        logger.error("❌ 等待验证邮件超时")
-        return None
-
-    async def _check_email_graph(self, access_token: str) -> Optional[Dict[str, Any]]:
-        """使用Graph API检查邮件（简化查询，避免InefficientFilter错误）"""
-        try:
-            headers = {
-                'Authorization': f'Bearer {access_token}',
-                'Content-Type': 'application/json',
-                'Prefer': 'outlook.body-content-type="html"'
+        
+        verification_link = await self.email_manager.geturl(self.async_client, timeout=timeout)
+        
+        if not verification_link:
+            logger.error("❌ 未收到验证邮件")
+            return None
+        
+        # 解析验证链接
+        parsed = urlparse(verification_link)
+        params = parse_qs(parsed.query)
+        
+        oob_code = params.get('oobCode', [None])[0]
+        if oob_code:
+            return {
+                "oob_code": oob_code,
+                "verification_link": verification_link
             }
-
-            # 简化过滤条件，移除$orderby
-            filter_conditions = [
-                "contains(subject, 'Warp')",
-            ]
-
-            async with httpx.AsyncClient(timeout=30) as client:
-                async def check_folder(endpoint_url: str) -> Optional[Dict[str, Any]]:
-                    for condition in filter_conditions:
-                        try:
-                            response = await client.get(
-                                endpoint_url,
-                                headers=headers,
-                                params={
-                                    '$filter': condition,
-                                    '$top': 10,  # 获取更多邮件以补偿无排序
-                                    # 移除 '$orderby': 'receivedDateTime desc',
-                                    '$select': 'id,subject,from,body,receivedDateTime'
-                                }
-                            )
-
-                            if response.status_code == 401:
-                                raise Exception("Unauthorized")
-
-                            if response.status_code == 200:
-                                data = response.json()
-                                messages = data.get('value', [])
-
-                                # 在客户端按接收时间排序
-                                messages.sort(
-                                    key=lambda x: x.get('receivedDateTime', ''),
-                                    reverse=True
-                                )
-
-                                # 只检查最新的3封
-                                for message in messages[:3]:
-                                    body_content = message.get('body', {}).get('content', '')
-                                    verification_data = self._extract_verification_link(body_content)
-                                    if verification_data:
-                                        logger.info(f"✅ 使用条件 '{condition}' 找到验证邮件")
-                                        return verification_data
-                            else:
-                                logger.warning(
-                                    f"条件 '{condition}' 查询失败，状态码: {response.status_code}, 响应: {response.text}")
-
-                        except Exception as e:
-                            logger.warning(f"在检查条件 '{condition}' 时出错: {e}")
-                            if "Unauthorized" in str(e):
-                                raise
-                            continue
-                    return None
-
-                # 检查收件箱
-                logger.info("  正在检查收件箱...")
-                inbox_url = "https://graph.microsoft.com/v1.0/me/messages"
-                result = await check_folder(inbox_url)
-                if result:
-                    return result
-
-                # 检查垃圾邮件
-                logger.info("  正在检查垃圾邮件文件夹...")
-                try:
-                    folder_response = await client.get(
-                        "https://graph.microsoft.com/v1.0/me/mailFolders",
-                        headers=headers,
-                        params={'$filter': "displayName eq 'Junk Email'"}
-                    )
-                    if folder_response.status_code == 200:
-                        folders = folder_response.json().get('value', [])
-                        if folders:
-                            junk_folder_id = folders[0]['id']
-                            junk_url = f"https://graph.microsoft.com/v1.0/me/mailFolders/{junk_folder_id}/messages"
-                            result = await check_folder(junk_url)
-                            if result:
-                                return result
-                except Exception as e:
-                    logger.warning(f"检查垃圾邮件文件夹出错: {e}")
-
-        except Exception as e:
-            logger.error(f"Graph API邮件检查失败: {e}")
-            if "Unauthorized" in str(e):
-                raise
-
+        
         return None
 
     def _extract_verification_link(self, body_content: str) -> Optional[Dict[str, Any]]:
@@ -418,118 +332,6 @@ class WarpRegistrationBot:
 
         return None
 
-    def _check_email_sync(self, access_token: str, email: str) -> Optional[Dict[str, Any]]:
-        """同步检查邮件（在executor中运行）"""
-        try:
-            mail = imaplib.IMAP4_SSL('outlook.office365.com')
-            auth_string = f"user={email}\x01auth=Bearer {access_token}\x01\x01"
-            mail.authenticate('XOAUTH2', lambda x: auth_string)
-
-            for folder in ["INBOX", "Junk"]:  # 优先检查INBOX
-                try:
-                    mail.select(folder)
-
-                    search_criteria = [
-                        '(FROM "noreply@warp.dev")',
-                        '(FROM "noreply@firebase.com")',
-                        '(SUBJECT "Sign in")',
-                        '(SUBJECT "Warp")',
-                        '(SUBJECT "verify")'
-                    ]
-
-                    for criteria in search_criteria:
-                        try:
-                            status, message_ids = mail.search(None, criteria)
-
-                            if status == 'OK' and message_ids[0]:
-                                email_ids = message_ids[0].split()
-
-                                # 检查最新的几封邮件
-                                for message_id in reversed(email_ids[-3:]):  # 只检查最新的3封
-                                    status, msg_data = mail.fetch(message_id, '(RFC822)')
-
-                                    if status != 'OK':
-                                        continue
-
-                                    for response_part in msg_data:
-                                        if isinstance(response_part, tuple):
-                                            msg = email_lib.message_from_bytes(response_part[1])
-
-                                            # 改进的邮件内容提取
-                                            body = self._extract_email_body(msg)
-
-                                            # 改进的链接提取模式
-                                            link_patterns = [
-                                                r'href=["\'](https://[^"\']*firebaseapp\.com[^"\']*)["\']',
-                                                r'(https://astral-field[^"\'\s<>]+)',  # 直接匹配您的特定域名
-                                                r'https://[^"\'\s<>]*__/auth/action[^"\'\s<>]*'
-                                            ]
-
-                                            for pattern in link_patterns:
-                                                matches = re.findall(pattern, body, re.IGNORECASE)
-                                                if matches:
-                                                    # 清理链接
-                                                    verification_link = html.unescape(matches[0])
-                                                    verification_link = verification_link.replace('&amp;', '&')
-
-                                                    # 解析参数
-                                                    parsed = urlparse(verification_link)
-                                                    params = parse_qs(parsed.query)
-
-                                                    oob_code = params.get('oobCode', [None])[0]
-                                                    if oob_code:
-                                                        mail.logout()
-                                                        logger.info(f"✅ 找到验证码: {oob_code}")
-                                                        return {
-                                                            "oob_code": oob_code,
-                                                            "verification_link": verification_link
-                                                        }
-
-                        except Exception as e:
-                            logger.warning(f"搜索条件 '{criteria}' 出错: {e}")
-                            continue
-
-                except Exception as e:
-                    logger.warning(f"处理文件夹 {folder} 出错: {e}")
-                    continue
-
-            mail.logout()
-
-        except Exception as e:
-            logger.error(f"邮件检查失败: {e}")
-
-        return None
-
-    def _extract_email_body(self, msg):
-        """提取邮件正文内容（处理多部分邮件）"""
-        body = ""
-
-        if msg.is_multipart():
-            for part in msg.walk():
-                content_type = part.get_content_type()
-                content_disposition = str(part.get("Content-Disposition"))
-
-                # 跳过附件
-                if "attachment" in content_disposition:
-                    continue
-
-                if content_type in ["text/plain", "text/html"]:
-                    try:
-                        payload = part.get_payload(decode=True)
-                        if payload:
-                            body += payload.decode('utf-8', errors='ignore')
-                    except Exception as e:
-                        logger.debug(f"解析邮件部分出错: {e}")
-        else:
-            # 单部分邮件
-            try:
-                payload = msg.get_payload(decode=True)
-                if payload:
-                    body = payload.decode('utf-8', errors='ignore')
-            except Exception as e:
-                logger.debug(f"解析单部分邮件出错: {e}")
-
-        return body
 
     def extract_and_recombine_url(self, original_url):
         """
@@ -2591,12 +2393,11 @@ class WarpRegistrationBot:
             "a=rtpmap:123 red/90000", "a=rtpmap:127 ulpfec/90000"
         ]
 
-    async def register_account(self, email_info: Dict) -> Optional[str]:
+    async def register_account(self) -> Optional[str]:
         """执行完整的注册流程"""
-        email = email_info['email']
-        email_password = email_info.get('email_password')
-        client_id = email_info.get('client_id')
-        outlook_refresh_token = email_info.get('refresh_token')
+        # 生成新的临时邮箱
+        self.email_manager.renew()
+        email = self.email_manager.email
 
         # 尝试多个代理
         for proxy_attempt in range(config.MAX_PROXY_RETRIES):
@@ -2637,14 +2438,7 @@ class WarpRegistrationBot:
                 #  Verisoul 验证流程结束，现在 session_id 是合法的了
                 # =========================================================
 
-                # Step 1: 获取access_token
-                logger.info(f"获取access_token...")
-                access_token = await self.get_new_access_token(outlook_refresh_token, client_id)
-                if not access_token:
-                    logger.error("获取access_token失败")
-                    continue
-
-                # Step 2: 发送登录请求
+                # Step 1: 发送登录请求
                 logger.info(f"发送登录请求: {email}")
                 signin_result = await self.send_email_signin_request(email, proxy)
 
@@ -2657,16 +2451,11 @@ class WarpRegistrationBot:
                         logger.error(f"发送登录请求失败: {signin_result.get('error')}")
                         continue
 
-                # Step 3: 等待验证邮件
+                # Step 2: 等待验证邮件
                 logger.info("等待验证邮件...")
                 await asyncio.sleep(5)
 
-                email_result = await self.wait_for_verification_email(
-                    access_token=access_token,
-                    email=email,
-                    client_id=client_id,
-                    refresh_token=outlook_refresh_token,
-                )
+                email_result = await self.wait_for_verification_email_temp(timeout=300)
 
                 if not email_result:
                     logger.error("未收到验证邮件")
@@ -2682,7 +2471,7 @@ class WarpRegistrationBot:
                     logger.error("未能提取验证链接")
                     continue
 
-                # Step 4: 完成登录
+                # Step 3: 完成登录
                 logger.info("完成登录...")
                 complete_result = await self.complete_email_signin(email, oob_code)
 
@@ -2694,7 +2483,7 @@ class WarpRegistrationBot:
                         logger.error(f"完成登录失败: {complete_result.get('error')}")
                         continue
 
-                # Step 5: 激活Warp用户
+                # Step 4: 激活Warp用户
                 logger.info("激活Warp用户...")
                 activation_result = await self.activate_warp_user(complete_result["id_token"], session_id)
 
@@ -2704,15 +2493,15 @@ class WarpRegistrationBot:
 
                 request_limit_result = await self._get_request_limit(complete_result["id_token"])
 
-                # Step 6: 保存到数据库
+                # Step 5: 保存到数据库
                 await self.db_manager.add_account(
                     email=email,
-                    email_password=email_password,
+                    email_password=None,
                     local_id=complete_result["local_id"],
                     id_token=complete_result["id_token"],
                     refresh_token=complete_result["refresh_token"],
-                    client_id=client_id,
-                    outlook_refresh_token=outlook_refresh_token,
+                    client_id=None,
+                    outlook_refresh_token=None,
                     status='active',
                     proxy_info=proxy_str,
                     user_agent=self.user_agent
@@ -3060,29 +2849,7 @@ class RegistrationMonitor:
             "failed": 0
         }
         self.stats_lock = asyncio.Lock()
-        self.outlook_client = OutlookAPIClient(
-            config.OUTLOOK_API_CONFIG["app_id"],
-            config.OUTLOOK_API_CONFIG["app_key"]
-        )
-
-    async def buy_outlook_email(self) -> Optional[Dict]:
-        """购买Outlook邮箱"""
-        result = await self.outlook_client.get_email(config.OUTLOOK_API_CONFIG["commodity_id"], 1)
-
-        if result.get('code') == 200 and result.get('data'):
-            cards = result['data'].get('cards', [])
-            if cards:
-                card_info = cards[0]
-                parts = card_info.split('----')
-                if len(parts) >= 4:
-                    return {
-                        'email': parts[0],
-                        'email_password': parts[1],
-                        'client_id': parts[2],
-                        'refresh_token': parts[3]
-                    }
-
-        return None
+        self.task_counter = 0
 
     async def registration_worker(self, worker_id: int):
         """异步注册工作函数"""
@@ -3097,22 +2864,16 @@ class RegistrationMonitor:
                     await asyncio.sleep(30)
                     continue
 
-                # 购买邮箱
-                logger.info(f"[Worker-{worker_id}] 购买邮箱...")
-                email_info = await self.buy_outlook_email()
+                # 增加任务计数器
+                async with self.stats_lock:
+                    self.task_counter += 1
+                    task_id = self.task_counter
 
-                if not email_info:
-                    logger.error(f"[Worker-{worker_id}] 购买邮箱失败")
-                    async with self.stats_lock:
-                        self.stats["failed"] += 1
-                    await asyncio.sleep(30)
-                    continue
-
-                logger.info(f"[Worker-{worker_id}] 成功购买邮箱: {email_info['email']}")
+                logger.info(f"[Worker-{worker_id}] 开始任务 #{task_id}")
 
                 # 创建注册机器人并执行注册
-                bot = WarpRegistrationBot(self.db_manager, self.proxy_manager)
-                local_id = await bot.register_account(email_info)
+                bot = WarpRegistrationBot(self.db_manager, self.proxy_manager, task_id)
+                local_id = await bot.register_account()
 
                 async with self.stats_lock:
                     self.stats["total_attempts"] += 1
@@ -3120,12 +2881,12 @@ class RegistrationMonitor:
                 if local_id:
                     async with self.stats_lock:
                         self.stats["successful"] += 1
-                    logger.info(f"[Worker-{worker_id}] ✅ 注册成功: {email_info['email']}")
+                    logger.info(f"[Worker-{worker_id}] ✅ 注册成功 (任务#{task_id})")
                     await asyncio.sleep(5)
                 else:
                     async with self.stats_lock:
                         self.stats["failed"] += 1
-                    logger.error(f"[Worker-{worker_id}] ❌ 注册失败: {email_info['email']}")
+                    logger.error(f"[Worker-{worker_id}] ❌ 注册失败 (任务#{task_id})")
                     await asyncio.sleep(30)
 
             except Exception as e:
@@ -3162,10 +2923,6 @@ class RegistrationMonitor:
 
     async def start(self):
         """启动监控器"""
-
-        # 初始化Outlook客户端
-        await self.outlook_client._ensure_session()
-
         self.running = True
 
         # 创建工作任务
@@ -3186,7 +2943,6 @@ class RegistrationMonitor:
             logger.info("⌨️ 收到停止信号")
         finally:
             self.running = False
-            await self.outlook_client.close()
 
 
 # ==================== 主函数 ====================
