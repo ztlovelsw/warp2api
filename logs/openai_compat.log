@@ -51,3 +51,6 @@
 2025-10-16 08:40:16,261 - protobuf2openai - INFO - _on_startup:21 - [OpenAI Compat] Endpoints: GET /healthz, GET /v1/models, POST /v1/chat/completions
 2025-10-16 08:40:21,923 - protobuf2openai - INFO - _on_startup:33 - [OpenAI Compat] Bridge server is ready at http://127.0.0.1:8000/healthz
 2025-10-16 08:56:14,992 - protobuf2openai - INFO - stream_openai_sse:32 - [OpenAI Compat] 转换后的 SSE(emit): {"id": "e31ba651-9219-4c74-8d2b-a9e06a4cf719", "object": "chat.completion.chunk", "created": 1760576174, "model": "gemini-2.5-pro", "choices": [{"index": 0, "delta": {"role": "assistant"}}]}
+2025-10-17 00:46:00,254 - protobuf2openai - INFO - _on_startup:20 - [OpenAI Compat] Server starting. BRIDGE_BASE_URL=http://127.0.0.1:8000
+2025-10-17 00:46:00,256 - protobuf2openai - INFO - _on_startup:21 - [OpenAI Compat] Endpoints: GET /healthz, GET /v1/models, POST /v1/chat/completions
+2025-10-17 00:46:06,496 - protobuf2openai - INFO - _on_startup:33 - [OpenAI Compat] Bridge server is ready at http://127.0.0.1:8000/healthz
