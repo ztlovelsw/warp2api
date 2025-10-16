@@ -81,8 +81,8 @@ POOL_SERVICE_PORT = 8019
 MAX_SESSION_DURATION = 30 * 60  # 会话最大持续时间（30分钟）
 
 # ==================== 账号注册 (warp_register.py) ====================
-TARGET_ACCOUNTS = 100  # 目标账号数
-MAX_CONCURRENT_REGISTER = 1  # 最大并发注册数
+TARGET_ACCOUNTS = 10000  # 目标账号数
+MAX_CONCURRENT_REGISTER = 100  # 最大并发注册数
 MAX_PROXY_RETRIES = 5  # 代理重试次数
 
 # ==================== OpenAI兼容服务 (openai_compat.py) ====================
