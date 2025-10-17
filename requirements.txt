@@ -1,8 +1,12 @@
 httpx
+httpx[http2]
 uvicorn
 fastapi
 pydantic
 python-dotenv
 protobuf
+grpcio-tools
+grpcio
 aiosqlite
 fake-useragent
+requests

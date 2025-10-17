@@ -113,7 +113,19 @@ SERVICES = {
 def start_all_services():
     """启动所有服务"""
     processes = []
+    
+    # 优先启动server(bridge服务),等待其完全启动
+    server_process = multiprocessing.Process(target=run_server, name="Process-server")
+    server_process.start()
+    processes.append(server_process)
+    logger.info(f"服务 'server' 已在进程 {server_process.pid} 中启动。")
+    logger.info("等待bridge服务启动...")
+    time.sleep(5)  # 等待bridge服务完全启动
+    
+    # 启动其他服务
     for name, target_func in SERVICES.items():
+        if name == "server":
+            continue  # 已经启动
         process = multiprocessing.Process(target=target_func, name=f"Process-{name}")
         processes.append(process)
         process.start()
