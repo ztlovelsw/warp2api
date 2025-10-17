@@ -21,9 +21,16 @@ RUN apt-get update && apt-get install -y \
 COPY requirements.txt .
 
 # 安装Python依赖
-RUN pip install --upgrade pip && \
+RUN pip install --upgrade pip setuptools wheel && \
     pip install --no-cache-dir -r requirements.txt && \
-    pip list
+    pip install --no-cache-dir grpcio-tools grpcio && \
+    pip install --no-cache-dir httpx[http2] && \
+    pip install --no-cache-dir requests && \
+    pip list && \
+    echo "验证关键包安装..." && \
+    python -c "import grpc_tools; print('✅ grpc_tools 已安装')" && \
+    python -c "import requests; print('✅ requests 已安装')" && \
+    python -c "import h2; print('✅ h2 已安装')"
 
 # 复制项目文件
 COPY . .

@@ -442,7 +442,7 @@ async def allocate_accounts(request: AllocateRequest):
 
         result = await pool_manager.allocate_accounts(
             count=request.count,
-            session_duration=request.session_duration
+            session_duration=request.session_duration or 1800
         )
         return result
     except HTTPException:
@@ -518,28 +518,32 @@ async def health_check():
 
 # ==================== 主函数 ====================
 import importlib
+import sys
 
 async def main():
     """主函数"""
-    importlib.reload(config)  # 重新加载配置以确保在子进程中可用
+    # 重新加载配置以确保在子进程中可用
+    import config as cfg
+    importlib.reload(cfg)
+    
     logger.info("=" * 60)
     logger.info("Warp账号池HTTP服务 v2.0 (优化版)")
-    logger.info(f"端口: {config.POOL_SERVICE_PORT}")
-    logger.info(f"数据库: {config.DATABASE_PATH}")
+    logger.info(f"端口: {cfg.POOL_SERVICE_PORT}")
+    logger.info(f"数据库: {cfg.DATABASE_PATH}")
     logger.info("=" * 60)
 
     # 检查数据库
-    if not os.path.exists(config.DATABASE_PATH):
-        logger.error(f"数据库文件不存在: {config.DATABASE_PATH}")
+    if not os.path.exists(cfg.DATABASE_PATH):
+        logger.error(f"数据库文件不存在: {cfg.DATABASE_PATH}")
         logger.error("请先运行注册脚本创建账号")
         return
 
     # 启动服务
     uvicorn_config = uvicorn.Config(
         app=app,
-        host=config.POOL_SERVICE_HOST,
-        port=config.POOL_SERVICE_PORT,
-        log_level=config.LOG_LEVEL.lower()
+        host=cfg.POOL_SERVICE_HOST,
+        port=cfg.POOL_SERVICE_PORT,
+        log_level=cfg.LOG_LEVEL.lower()
     )
     server = uvicorn.Server(uvicorn_config)
     await server.serve()

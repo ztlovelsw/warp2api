@@ -1,12 +1,20 @@
-httpx
-httpx[http2]
-uvicorn
-fastapi
-pydantic
-python-dotenv
-protobuf
-grpcio-tools
-grpcio
-aiosqlite
-fake-useragent
-requests
+# Web框架和服务器
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.5.0
+
+# HTTP客户端 (包含HTTP/2支持)
+httpx[http2]>=0.25.0
+requests>=2.31.0
+
+# gRPC和Protobuf
+grpcio>=1.59.0
+grpcio-tools>=1.59.0
+protobuf>=4.25.0
+
+# 数据库
+aiosqlite>=0.19.0
+
+# 工具库
+python-dotenv>=1.0.0
+fake-useragent>=1.4.0
