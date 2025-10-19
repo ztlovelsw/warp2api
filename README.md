@@ -49,8 +49,8 @@
 ### 1. 克隆仓库
 
 ```bash
-git clone https://github.com/xzzvsxd/Warp2Api_Plus
-cd Warp2Api_Plus-master
+git clone https://github.com/xzzvsxd/Warp2Api_Plus.git
+cd Warp2Api_Plus
 ```
 
 ### 2. 安装依赖
@@ -67,21 +67,18 @@ pip install -r requirements.txt
 
 ### 3. 配置 `config.py`
 
-这是最关键的一步。打开 [`config.py`](config.py) 文件并填写必要的配置信息。
+这是最关键的一步。打开 [`config.py`](config.py) 文件并按需修改配置。
 
-**必须配置的选项:**
+**常用配置项（按需修改）:**
 
-- `OUTLOOK_BASE_URL`: 你的Outlook邮箱API购买地址的基础URL。
-- `OUTLOOK_API_CONFIG`:
-    - `app_id`: 你的Outlook API App ID。
-    - `app_key`: 你的Outlook API App Key。
-
-**可选配置（通常保持默认即可）:**
-
-- 各个服务的端口号（`SERVER_PORT`, `OPENAI_COMPAT_PORT`, `POOL_SERVICE_PORT`）。
-- 代理地址 `PROXY_URL`。
-- 账号池大小 `MIN_POOL_SIZE`, `MAX_POOL_SIZE`。
-- 目标注册账号数 `TARGET_ACCOUNTS`。
+- `PROXY_URL`: 代理地址（注册/调用可能依赖代理，建议正确配置）。
+- `TEMP_EMAIL_API_URL`: 临时邮箱 API 地址（用于轮询验证邮件，默认已提供）。
+- `FIREBASE_API_KEYS`: Firebase API Key 列表（在 `config.py` 中以 `FIREBASE_API_KEYS` 维护，可自备密钥以提升稳定性）。
+- 账号池与维护：`MIN_POOL_SIZE`、`MAX_POOL_SIZE`、`TOKEN_REFRESH_HOURS`、`MAINTENANCE_CHECK_INTERVAL`。
+- 数据库：`DATABASE_PATH`、`DB_TIMEOUT`。
+- 服务端口：`SERVER_HOST`、`SERVER_PORT`、`OPENAI_COMPAT_HOST`、`OPENAI_COMPAT_PORT`、`POOL_SERVICE_HOST`、`POOL_SERVICE_PORT`。
+- 注册相关：`TARGET_ACCOUNTS`、`MAX_CONCURRENT_REGISTER`、`MAX_PROXY_RETRIES`。
+- 日志：`LOG_LEVEL`、`LOG_FORMAT`。
 
 ## 🎯 使用方法
 
@@ -214,3 +211,48 @@ curl http://localhost:8019/api/health
 - **API请求失败**:
     - 确保`all`服务都已正常启动。
     - 检查`openai_compat.py`和`server.py`的日志，定位请求失败的具体环节。
+
+## 🐳 Docker 部署（快速开始）
+
+如果你希望在服务器上一键部署，推荐使用 Docker。完整的生产部署与运维指南请查看：
+
+- [README_DOCKER.md](README_DOCKER.md)（服务器部署完整教程）
+
+快速启动：
+
+```bash
+# 1）可选：准备环境变量（按需修改）
+cp .env.example .env
+
+# 2）构建镜像
+docker compose build
+
+# 3）后台启动所有服务
+docker compose up -d
+
+# 4）查看实时日志
+docker compose logs -f
+```
+
+健康检查与验证：
+
+```bash
+# Bridge（Protobuf）服务健康检查
+curl http://localhost:8000/healthz
+
+# OpenAI 兼容服务模型列表
+curl http://localhost:8010/v1/models
+
+# 账号池健康检查
+curl http://localhost:8019/api/health
+```
+
+常用管理命令：
+
+```bash
+# 停止并移除容器
+docker compose down
+
+# 仅重启服务
+docker compose restart
+```
